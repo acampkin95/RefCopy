@@ -1,0 +1,72 @@
+# Claude Code Configuration
+# Cloudflare MCP v1.1.0
+
+## Project Overview
+This is the Cloudflare MCP (Model Context Protocol) server v1.1.0 - a specialized mesh-side agent for DNS management, heartbeat monitoring, and service orchestration in Tailscale mesh networks.
+
+## Architecture
+- **MCP SDK**: 1.24.3 (latest)
+- **TypeScript**: 5.5.4 with strict mode
+- **Runtime**: Node.js 18.18.0+
+- **Protocol**: Model Context Protocol for tool integration
+- **Infrastructure**: Cloudflare DNS + PostgreSQL + Redis + Keycloak
+
+## Key Directories
+- `src/` - TypeScript source code
+- `src/services/` - Business logic services
+- `src/tools/` - MCP tool registrations
+- `src/utils/` - Shared utilities
+- `dist/` - Compiled JavaScript output
+
+## Important Files
+- `src/index.ts` - Main MCP server entry point
+- `package.json` - Project dependencies and scripts
+- `tsconfig.json` - TypeScript configuration
+- `CLAUDE.md` - Technical implementation documentation
+- `RELEASE-NOTES.md` - v1.1.0 release notes
+
+## Development Commands
+- `npm run dev` - Development mode with ts-node
+- `npm run build` - Compile TypeScript
+- `npm start` - Run compiled server
+- `npm test` - Run test suite
+- `npm run lint` - ESLint code analysis
+
+## Key Features (v1.1.0)
+- ✅ Enhanced TypeScript compatibility
+- ✅ MCP SDK 1.24.3 integration
+- ✅ Immutable patterns for readonly properties
+- ✅ Comprehensive tool registration
+- ✅ Docker Swarm management
+- ✅ SSH session coordination
+- ✅ Workflow orchestration
+
+## Tools Overview
+The server exposes MCP tools for:
+- Contabo VPS management
+- Docker Swarm operations
+- SSH connectivity management
+- Workflow orchestration
+- Ubuntu system administration
+- Server health monitoring
+
+## Configuration Notes
+- Environment variables in `.env` file
+- PostgreSQL for mesh registry data
+- Redis for real-time coordination
+- Cloudflare API for DNS management
+- Keycloak for authentication
+
+## Quality Standards
+- All tests passing (3 test suites, 4 tests)
+- TypeScript strict mode compliance
+- Comprehensive error handling
+- Immutable data patterns
+- MCP protocol compatibility
+
+## Recent Updates (1.1.0)
+- Upgraded MCP SDK from 1.20.2 to 1.24.3
+- Fixed 15+ TypeScript compilation errors
+- Enhanced type safety with explicit annotations
+- Improved tool registration patterns
+- Updated documentation and release notes

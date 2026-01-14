@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "cloudflare-mcp": {
+      "command": "node",
+      "args": [
+        "/Users/alex/Projects/Dev/Projects/Modules/RefCopy/cloudflare-mcp/dist/index.js"
+      ],
+      "env": {
+        "CLOUDFLARE_API_TOKEN": "YOUR_API_TOKEN_HERE",
+        "CLOUDFLARE_ACCOUNT_ID": "YOUR_ACCOUNT_ID_HERE",
+        "CLOUDFLARE_ZONE_ID": "YOUR_ZONE_ID_HERE",
+        "CLOUDFLARE_BASE_HOSTNAME": "your-domain.com",
+        "CLOUDFLARE_DEFAULT_TTL": "300",
+        "CLOUDFLARE_PROXIED": "true",
+        "CREDENTIAL_SALT": "your-random-salt-here",
+        "STALE_THRESHOLD_MS": "300000"
+      }
+    }
+  }
+}

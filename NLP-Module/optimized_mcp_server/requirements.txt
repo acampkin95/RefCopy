@@ -1,0 +1,15 @@
+# Optimized NLP Server - Minimal Dependencies
+
+# Core MCP server (required)
+mcp>=1.0.0
+
+# Email parsing (standard library based, minimal overhead)
+# No additional dependencies - uses Python's email module
+
+# Audio transcription (optional - install only if needed)
+# openai-whisper>=20231117
+# vosk>=0.3.45
+
+# Development and testing (optional)
+pytest>=8.0.0
+black>=24.0.0

@@ -1,0 +1,38 @@
+[Unit]
+Description=Claude Code Orchestrator Agent
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=%i
+Group=%i
+WorkingDirectory=/home/%i
+
+# Adjust these paths as needed
+ExecStart=/usr/bin/python3 /opt/claude-orchestrator/agent/agent_daemon.py \
+    --controller wss://orchestrator.yourdomain.com:8080 \
+    --max-concurrent 4 \
+    --tags gpu high-memory
+
+Restart=always
+RestartSec=10
+
+# Environment
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+Environment=HOME=/home/%i
+
+# Security hardening
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=true
+ReadWritePaths=/home/%i
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=claude-agent
+
+[Install]
+WantedBy=multi-user.target

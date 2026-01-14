@@ -1,0 +1,97 @@
+# Claude Multimodal Configuration
+# Cloudflare MCP v1.1.0
+
+## Visual Documentation
+When working with this codebase, these visual elements are important:
+
+### Architecture Diagrams
+- MCP mesh network topology
+- Service interaction flows
+- Database schema relationships
+- Docker Swarm orchestration
+
+### Screenshots/UI Elements
+- Claude Code interface integration
+- Tool output formatting examples
+- Error state visualizations
+- Health check dashboards
+
+### Code Structure Visualization
+```
+cloudflare-mcp/
+├── src/
+│   ├── index.ts              # Main MCP server
+│   ├── services/             # Business logic
+│   │   ├── contaboApiService.ts
+│   │   ├── sshSessionManager.ts
+│   │   ├── traefikSwarmManager.ts
+│   │   └── workflowEngine.ts
+│   ├── tools/                # MCP tool definitions
+│   │   ├── registerContaboTools.ts
+│   │   ├── registerDockerSwarmTools.ts
+│   │   ├── registerSSHTools.ts
+│   │   └── registerWorkflowTools.ts
+│   └── utils/                # Shared utilities
+├── dist/                     # Compiled output
+├── systemd/                  # Service configuration
+└── docs/                     # Documentation
+```
+
+### Data Flow Visualization
+1. **Heartbeat Reception**: MCP agents → Cloudflare MCP API
+2. **DNS Management**: Heartbeat validation → Cloudflare API → DNS updates
+3. **Mesh Registry**: PostgreSQL storage → Event logging
+4. **Tool Orchestration**: MCP protocol → Service execution → Response formatting
+
+### Error Handling Patterns
+- Structured error responses with type safety
+- Comprehensive logging with Winston
+- Graceful degradation for optional services
+- Circuit breaker patterns for external APIs
+
+### Performance Monitoring
+- Memory usage tracking
+- Connection pooling metrics
+- Docker container health
+- Network latency measurements
+
+## Multimodal Integration Notes
+
+### Image Assets
+- Architecture diagrams should be in SVG format for scalability
+- Screenshots at 1080p resolution for clarity
+- Code flow charts using Mermaid syntax
+- Network topology diagrams with clear labeling
+
+### Visual Style Guidelines
+- Use consistent color coding for different services
+- Maintain readability in both light and dark themes
+- Include legends for complex diagrams
+- Keep text size readable (minimum 12pt)
+
+### Documentation Images
+- Tool output examples as formatted text blocks
+- Error state screenshots with context
+- Configuration file examples with syntax highlighting
+- Database schema with relationship indicators
+
+## Claude Code Integration
+This project is designed to work seamlessly with Claude Code:
+
+### Tool Registration
+- All MCP tools automatically discovered
+- Schema validation for parameters
+- Structured responses for better UX
+- Error handling with user-friendly messages
+
+### IDE Integration
+- TypeScript definitions for better IntelliSense
+- ESLint integration for code quality
+- Test coverage reporting
+- Build status visualization
+
+### Debugging Support
+- Comprehensive logging output
+- Stack trace preservation
+- Service health indicators
+- Performance profiling hooks

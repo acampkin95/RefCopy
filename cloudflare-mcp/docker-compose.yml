@@ -1,0 +1,140 @@
+# =============================================================================
+# Cloudflare MCP - Docker Compose
+# =============================================================================
+# Complete deployment with PostgreSQL and Redis
+# =============================================================================
+
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:16-alpine
+    container_name: cloudflare-mcp-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: cloudflare_mcp
+      POSTGRES_USER: cloudflare_mcp
+      POSTGRES_PASSWORD: secure_password_change_me
+      POSTGRES_INITDB_ARGS: "--encoding=UTF-8 --lc-collate=en_US.UTF-8 --lc-ctype=en_US.UTF-8"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./deployment/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    ports:
+      - "5432:5432"
+    networks:
+      - cloudflare-mcp-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cloudflare_mcp -d cloudflare_mcp"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # Redis Cache
+  redis:
+    image: redis:7-alpine
+    container_name: cloudflare-mcp-redis
+    restart: unless-stopped
+    command: redis-server --requirepass secure_password_change_me --appendonly yes
+    volumes:
+      - redis_data:/data
+    ports:
+      - "6379:6379"
+    networks:
+      - cloudflare-mcp-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "--raw", "incr", "ping"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # Cloudflare MCP Service
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: cloudflare-mcp
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      # Application settings
+      NODE_ENV: production
+      CLOUDFLARE_MCP_HOST: 0.0.0.0
+      CLOUDFLARE_MCP_PORT: 3003
+
+      # Database configuration
+      CLOUDFLARE_MCP_DB_URL: postgresql://cloudflare_mcp:secure_password_change_me@postgres:5432/cloudflare_mcp
+      CLOUDFLARE_MCP_DB_SSL_MODE: disable
+
+      # Redis configuration
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      REDIS_PASSWORD: secure_password_change_me
+
+      # Cloudflare API (set these in .env or here)
+      CLOUDFLARE_API_TOKEN: ${CLOUDFLARE_API_TOKEN}
+      CLOUDFLARE_ACCOUNT_ID: ${CLOUDFLARE_ACCOUNT_ID}
+      CLOUDFLARE_ZONE_ID: ${CLOUDFLARE_ZONE_ID}
+      CLOUDFLARE_BASE_HOSTNAME: ${CLOUDFLARE_BASE_HOSTNAME}
+
+      # Security
+      CLOUDFLARE_MCP_HEARTBEAT_SECRET: ${CLOUDFLARE_MCP_HEARTBEAT_SECRET:-$(openssl rand -base64 32)}
+      CLOUDFLARE_MCP_ADMIN_TOKEN: ${CLOUDFLARE_MCP_ADMIN_TOKEN:-$(openssl rand -base64 32)}
+
+      # Logging
+      CLOUDFLARE_MCP_LOG_INGEST_TOKEN: ${CLOUDFLARE_MCP_ADMIN_TOKEN:-$(openssl rand -base64 32)}
+
+    ports:
+      - "3003:3003"
+    volumes:
+      - app_logs:/var/log/cloudflare-mcp
+      - app_data:/var/lib/cloudflare-mcp
+      - ./config:/etc/cloudflare-mcp:ro
+    networks:
+      - cloudflare-mcp-network
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:3003/healthz"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # NGINX Reverse Proxy (optional)
+  nginx:
+    image: nginx:alpine
+    container_name: cloudflare-mcp-nginx
+    restart: unless-stopped
+    depends_on:
+      app:
+        condition: service_healthy
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deployment/nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./deployment/nginx/conf.d:/etc/nginx/conf.d:ro
+      - nginx_logs:/var/log/nginx
+    networks:
+      - cloudflare-mcp-network
+
+# Volumes
+volumes:
+  postgres_data:
+    driver: local
+  redis_data:
+    driver: local
+  app_logs:
+    driver: local
+  app_data:
+    driver: local
+  nginx_logs:
+    driver: local
+
+# Networks
+networks:
+  cloudflare-mcp-network:
+    driver: bridge

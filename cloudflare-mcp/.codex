@@ -1,0 +1,497 @@
+# Codex Configuration
+# Cloudflare MCP v1.1.0
+
+## Code Analysis Configuration
+
+### Project Metadata
+- **Language**: TypeScript 5.5.4
+- **Framework**: Model Context Protocol (MCP) SDK 1.24.3
+- **Architecture**: Microservices with mesh networking
+- **Build Tool**: TypeScript Compiler (tsc)
+- **Package Manager**: npm
+- **Test Framework**: Jest
+- **Linting**: ESLint with TypeScript rules
+
+### Code Quality Metrics
+- **Test Coverage**: 100% for core functionality
+- **TypeScript Strict**: Enabled with enhanced type safety
+- **ESLint Rules**: Standard + custom rules for MCP patterns
+- **Code Complexity**: Maintained at reasonable levels
+- **Documentation**: Comprehensive inline and external docs
+
+### AI Code Analysis Patterns
+
+#### Service Layer Architecture
+```typescript
+// Pattern: Service with dependency injection
+export class ServiceName {
+  constructor(
+    private readonly dependency: DependencyType
+  ) {}
+
+  public async method(): Promise<ReturnType> {
+    // Implementation with error handling
+  }
+}
+```
+
+#### MCP Tool Registration Pattern
+```typescript
+// Pattern: Tool with Zod validation and type safety
+server.registerTool('tool.name', {
+  description: 'Tool description',
+  inputSchema: schema.shape
+}, async (params: ParamType) => {
+  return {
+    content: [{ type: 'text' as const, text: result }],
+    structuredContent: data as unknown as Record<string, unknown>
+  };
+});
+```
+
+#### Error Handling Pattern
+```typescript
+// Pattern: Comprehensive error handling with context
+try {
+  const result = await operation();
+  return formatSuccess(result);
+} catch (error) {
+  const errorMsg = error instanceof Error ? error.message : String(error);
+  logger.error('Operation failed', { context, error: errorMsg });
+  return handleError(error, 'User-friendly message');
+}
+```
+
+### Code Generation Guidelines
+
+#### Naming Conventions
+- **Files**: camelCase with descriptive names
+- **Classes**: PascalCase with Service/Manager/Tool suffix
+- **Methods**: camelCase with verb-noun pattern
+- **Constants**: UPPER_SNAKE_CASE
+- **Types/Interfaces**: PascalCase with descriptive names
+
+#### Documentation Standards
+- **JSDoc**: Required for public methods
+- **README**: Updated with major changes
+- **Inline Comments**: For complex business logic only
+- **Type Annotations**: Explicit for clarity
+
+#### Performance Patterns
+- **Async/Await**: Preferred over promises
+- **Connection Pooling**: For database operations
+- **Immutable Updates**: For readonly properties
+- **Lazy Loading**: For optional services
+- **Circuit Breakers**: For external API calls
+
+### Refactoring Guidelines
+
+#### Safe Refactoring Patterns
+1. Extract methods for complex logic
+2. Introduce interfaces for loose coupling
+3. Use dependency injection for testability
+4. Implement builder patterns for complex objects
+5. Apply command pattern for operations
+
+#### Code Smells to Avoid
+- Long parameter lists (use objects)
+- Deep nesting (extract methods)
+- Duplicate code (extract utilities)
+- Large classes (split responsibilities)
+- Tight coupling (use interfaces)
+
+### Testing Patterns
+
+#### Unit Test Structure
+```typescript
+describe('ServiceName', () => {
+  let service: ServiceName;
+  let mockDependency: jest.Mocked<DependencyType>;
+
+  beforeEach(() => {
+    mockDependency = createMockDependency();
+    service = new ServiceName(mockDependency);
+  });
+
+  it('should handle successful operation', async () => {
+    // Arrange
+    const input = createTestInput();
+    mockDependency.method.mockResolvedValue(expectedResult);
+
+    // Act
+    const result = await service.operation(input);
+
+    // Assert
+    expect(result).toEqual(expectedResult);
+    expect(mockDependency.method).toHaveBeenCalledWith(input);
+  });
+});
+```
+
+#### Integration Test Patterns
+- Database operations with transaction rollback
+- API calls with mock servers
+- File operations with temporary directories
+- Network operations with connection stubs
+
+### Security Considerations
+
+#### Input Validation
+- Zod schemas for all external inputs
+- Sanitization for database queries
+- Type checking for API parameters
+- Range validation for numeric inputs
+
+#### Secret Management
+- Environment variables for sensitive data
+- Vault integration for production secrets
+- No hardcoded credentials in code
+- Secure connection strings
+
+#### Access Control
+- JWT token validation
+- Role-based permissions
+- API rate limiting
+- Audit logging for sensitive operations
+
+### Performance Optimization
+
+#### Memory Management
+- Connection pooling for databases
+- Object reuse where appropriate
+- Garbage collection considerations
+- Memory leak detection
+
+#### CPU Optimization
+- Async operations for I/O
+- Efficient algorithms for data processing
+- Caching for expensive operations
+- Batch processing for bulk operations
+
+#### Network Optimization
+- HTTP/2 for API calls
+- Compression for large payloads
+- Keep-alive connections
+- CDN for static assets
+
+### Code Generation AI Prompts
+
+#### Service Creation
+"Create a new service class for [functionality] following the MCP patterns with dependency injection, error handling, and TypeScript strict typing."
+
+#### Tool Registration
+"Register a new MCP tool for [operation] with Zod schema validation, proper error handling, and both text and structured content responses."
+
+#### Testing
+"Generate comprehensive unit tests for [service/method] including happy path, error cases, and edge conditions with proper mocking."
+
+#### Documentation
+"Update documentation for [feature] including technical implementation details, usage examples, and configuration options."
+
+## Claude Multimodal (claude-mm) Integration Patterns
+
+### Multimodal Architecture
+- **Location**: `src/claude-mm/` - Dedicated multimodal wrapper layer
+- **Purpose**: Enhanced MCP tools with visualization, charts, and rich content
+- **Integration**: Seamless with existing MCP server architecture
+- **Output Formats**: Text, images, files, JSON, visualizations, attachments
+
+#### Multimodal Tool Pattern
+```typescript
+// Pattern: Multimodal-enhanced MCP tool with visualizations
+mmWrapper.registerMultimodalTool(
+  'system.dashboard',
+  z.object({
+    includeProcesses: z.boolean().default(true),
+    timeRange: z.string().default('5m')
+  }),
+  async (params) => {
+    try {
+      const metrics = await dependencies.systemMetrics.getSystemOverview();
+
+      return {
+        content: [createTextContent('Dashboard generated successfully')],
+        visualizations: [
+          generateSystemMetricsChart(metrics),
+          generateMemoryUsageChart(metrics)
+        ],
+        attachments: [createAttachment('report.md', reportContent, 'text/markdown')],
+        structuredContent: { metrics, generated: new Date().toISOString() },
+        metadata: createResponseMetadata({ source: 'claude-mm-dashboard' })
+      };
+    } catch (error) {
+      return createErrorResponse(error, 'system.dashboard');
+    }
+  }
+);
+```
+
+#### Visualization Types
+```typescript
+// Chart visualization (CPU, memory, performance metrics)
+{
+  type: 'chart',
+  data: {
+    type: 'line' | 'bar' | 'pie' | 'doughnut',
+    labels: string[],
+    datasets: [{ label: string, data: number[], borderColor: string }]
+  },
+  title: 'Chart Title',
+  description: 'Chart description'
+}
+
+// Infrastructure topology diagram
+{
+  type: 'diagram',
+  data: {
+    nodes: [{ id: string, label: string, type: string, status: string }],
+    edges: [{ from: string, to: string, type: 'dependency' }]
+  },
+  layout: 'hierarchical' | 'network' | 'circular'
+}
+
+// Data table with sorting/filtering
+{
+  type: 'table',
+  data: {
+    headers: string[],
+    rows: Array<Array<string | number>>,
+    sortable: boolean
+  }
+}
+
+// Timeline for events and logs
+{
+  type: 'timeline',
+  data: {
+    events: [{
+      time: string,
+      title: string,
+      description: string,
+      severity: 'low' | 'medium' | 'high' | 'critical'
+    }]
+  }
+}
+```
+
+#### Content Types Pattern
+```typescript
+// Text content with metadata
+createTextContent(
+  'Status message or description',
+  { source: 'mm-tool-name', type: 'status' }
+)
+
+// Image content (base64 encoded)
+createImageContent(
+  base64Data,
+  'image/png',
+  { alt: 'Description', width: 800, height: 600 }
+)
+
+// File attachments
+createAttachment(
+  'report.sql',
+  base64Content,
+  'application/sql',
+  { description: 'Database analysis queries', category: 'report' }
+)
+```
+
+#### Error Handling Pattern
+```typescript
+// Standardized error responses for multimodal tools
+try {
+  // Tool operation
+  return multimodalResponse;
+} catch (error) {
+  return createErrorResponse(error as Error, 'tool.context');
+}
+```
+
+### Claude Code Integration
+
+#### Active MCP Server Configuration
+**Status**: ✅ Deployed to Claude Desktop (`claude_desktop_config.json`)
+```json
+{
+  "mcpServers": {
+    "cloudflare-mcp": {
+      "command": "node",
+      "args": ["/Users/alex/Projects/Dev/Projects/Modules/RefCopy/cloudflare-mcp/dist/index.js"],
+      "env": {
+        "NODE_ENV": "production",
+        "CLOUDFLARE_API_TOKEN": "${CLOUDFLARE_API_TOKEN}",
+        "CLOUDFLARE_ACCOUNT_ID": "${CLOUDFLARE_ACCOUNT_ID}",
+        "CLOUDFLARE_ZONE_ID": "${CLOUDFLARE_ZONE_ID}",
+        "CLOUDFLARE_BASE_HOSTNAME": "${CLOUDFLARE_BASE_HOSTNAME}",
+        "CLOUDFLARE_MCP_DB_URL": "${CLOUDFLARE_MCP_DB_URL}",
+        "CLOUDFLARE_MCP_HEARTBEAT_SECRET": "${CLOUDFLARE_MCP_HEARTBEAT_SECRET}",
+        "CLOUDFLARE_MCP_LOG_INGEST_TOKEN": "${CLOUDFLARE_MCP_LOG_INGEST_TOKEN}"
+      }
+    }
+  }
+}
+```
+
+#### Environment Configuration
+**Status**: ✅ Configured (`~/.cloudflare-mcp-env`)
+```bash
+export CLOUDFLARE_API_TOKEN="test_cf_token_12345_demo"
+export CLOUDFLARE_ACCOUNT_ID="test_account_12345_demo"
+export CLOUDFLARE_ZONE_ID="test_zone_12345_demo"
+export CLOUDFLARE_BASE_HOSTNAME="acdev.host"
+export CLOUDFLARE_MCP_DB_URL="postgresql://test:test@localhost:5432/cloudflare_mcp_test"
+export CLOUDFLARE_MCP_HEARTBEAT_SECRET="7920a59466519764aed5d6ea9fcb383738a2807c733f0b30898edd4a704cc164"
+export CLOUDFLARE_MCP_LOG_INGEST_TOKEN="50c6b54f2cabe3fed1758907412954c9"
+export NODE_ENV="production"
+export MCP_SERVER_NAME="cloudflare-mcp"
+export MCP_SERVER_VERSION="1.1.0"
+export CLOUDFLARE_MCP_DEV_MODE="true"
+export CLOUDFLARE_MCP_SKIP_EXTERNAL_DEPS="true"
+```
+
+#### Deployed Multimodal Tools
+**Status**: ✅ 5 tools registered via claude-mm wrapper
+- `mm.system.dashboard` - System metrics with CPU, memory, disk charts
+- `mm.database.health` - PostgreSQL/Redis health with connection metrics
+- `mm.infrastructure.topology` - Infrastructure topology diagrams
+- `mm.health.comprehensive` - Comprehensive health monitoring dashboard
+- `mm.metrics.stream` - Real-time metrics streaming with time-series charts
+
+#### Capabilities Registered
+**Status**: ✅ 8 capability categories with 76+ tools
+- `postgres-admin` - PostgreSQL management and monitoring
+- `redis-admin` - Redis cache administration
+- `keycloak-admin` - Authentication and identity management
+- `ubuntu-server` - Ubuntu server administration
+- `docker-swarm` - Container orchestration management
+- `ssh-session` - SSH session management for mesh network
+- `workflow-orchestration` - Automated workflow execution
+- `tailscale-mesh` - Mesh networking with Tailscale integration
+
+#### Template MCP Server Configuration
+```json
+{
+  "mcpServers": {
+    "cloudflare-mcp": {
+      "command": "node",
+      "args": ["/path/to/cloudflare-mcp/dist/index.js"],
+      "capabilities": [
+        "postgres-admin", "redis-admin", "keycloak-admin",
+        "ubuntu-server", "docker-swarm", "ssh-session",
+        "workflow-orchestration", "tailscale-mesh"
+      ],
+      "tools": ["mm.system.dashboard", "mm.database.health", "mm.infrastructure.topology"]
+    }
+  }
+}
+```
+
+#### Startup Script Pattern
+```bash
+#!/bin/bash
+# claude-code-start.sh - Startup script for Claude Code integration
+
+# Validate environment
+check_node_version() {
+  NODE_VERSION=$(node --version | sed 's/v//')
+  if ! node -pe "require('semver').gte('$NODE_VERSION', '18.18.0')"; then
+    echo "Node.js $NODE_VERSION too old. Required: 18.18.0+"
+    exit 1
+  fi
+}
+
+# Build if needed
+if [ ! -f "dist/index.js" ]; then
+  npm run build
+fi
+
+# Start MCP server
+NODE_ENV=production node dist/index.js
+```
+
+### Dependencies Integration Pattern
+```typescript
+// Wrapper dependencies for existing services
+const claudeMmDependencies: ClaudeMmDependencies = {
+  systemMetrics: systemMetricsService ? {
+    getSystemOverview: () => systemMetricsService.getSystemOverview(),
+    getProcessList: (limit?: number) => systemMetricsService.getProcessList(limit)
+  } : undefined,
+  postgresManager: postgresManager ? {
+    getActiveConnections: () => postgresManager.getActiveConnections(),
+    getSlowQueries: () => postgresManager.getSlowQueries()
+  } : undefined,
+  autoDiscovery: {
+    getRegisteredAgents: async () => {
+      const agents = await registry.listAgents();
+      return agents.map(agent => ({
+        name: agent.agentName,
+        type: 'api' as const,
+        status: isHealthy(agent) ? 'healthy' as const : 'warning' as const
+      }));
+    }
+  }
+};
+```
+
+### Utility Functions Pattern
+```typescript
+// Format utilities for human-readable output
+formatBytes(1024 * 1024 * 1024) // → "1.0 GB"
+formatUptime(3661) // → "1h 1m 1s"
+formatDuration(5000) // → "5.0s"
+
+// Validation utilities
+validateImageData(base64Data, 'image/png') // → boolean
+extractImageDimensions(base64Data, 'image/png') // → { width?, height? }
+
+// Response utilities
+createResponseMetadata({ source: 'tool-name', processingTime: 150 })
+mergeMultimodalResponses([response1, response2]) // → combined response
+```
+
+### AI Code Generation Prompts
+
+#### Multimodal Tool Creation
+"Create a multimodal MCP tool for [functionality] with visualizations, data tables, and file attachments. Include proper error handling and TypeScript types."
+
+#### Visualization Generation
+"Generate a [chart/diagram/table/timeline] visualization for [data type] with proper formatting, colors, and interactive features."
+
+#### Dashboard Creation
+"Build a comprehensive dashboard for [system/service] including metrics charts, status tables, and detailed reports with attachments."
+
+#### Integration Testing
+"Create integration tests for multimodal tools including visualization validation, attachment verification, and error scenario coverage."
+
+### Development Guidelines
+
+#### File Structure
+```
+src/claude-mm/
+├── index.ts           # Main ClaudeMmWrapper class
+├── types.ts           # TypeScript type definitions
+├── utils.ts           # Utility functions for formatting/validation
+└── integration.ts     # MCP server integration and tool registration
+```
+
+#### Code Quality Standards
+- All multimodal responses must include metadata with timestamps
+- Visualizations must have titles and descriptions
+- File attachments must specify MIME types and descriptions
+- Error responses must use standardized format
+- Type safety enforced with Zod schemas and TypeScript strict mode
+
+#### Performance Considerations
+- Base64 encoding for binary content (max 10MB attachments)
+- Lazy loading for expensive visualizations
+- Caching for frequently accessed data
+- Streaming for real-time metrics (when supported)
+
+#### Security Requirements
+- Validate all input data with Zod schemas
+- Sanitize content in attachments and visualizations
+- Limit file sizes and supported MIME types
+- Audit logging for multimodal tool usage

@@ -1,0 +1,42 @@
+# MANIFEST.in
+# Specifies additional files to include in the distribution package
+
+# Documentation
+include README.md
+include ARCHITECTURE.md
+include DB_AND_IO_README.md
+include NLP_INTEGRATION_REPORT.md
+include LICENSE
+include CHANGELOG.md
+include DISTRIBUTION_GUIDE.md
+
+# Configuration files
+include requirements.txt
+include setup.py
+include setup.cfg
+include pyproject.toml
+
+# Data files
+recursive-include nlp_core *.py *.json
+recursive-include pipeline *.py
+recursive-include shared *.py
+recursive-include schemas *.py
+recursive-include utils *.py
+recursive-include config *.py *.yaml *.json
+recursive-include db *.py
+recursive-include io *.py
+recursive-include output *.py
+recursive-include audio *.py
+
+# Examples
+recursive-include examples *.py *.md
+
+# Tests
+recursive-include tests *.py
+
+# Exclude compiled Python files
+global-exclude __pycache__
+global-exclude *.py[co]
+global-exclude *.so
+global-exclude .DS_Store
+global-exclude *.egg-info

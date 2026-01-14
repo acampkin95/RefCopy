@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "nlp-analysis": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--directory",
+        "/Users/alex/Projects/Dev/Projects/Modules/RefCopy/NLP-Module",
+        "python",
+        "-m",
+        "mcp_server.server"
+      ],
+      "env": {}
+    }
+  }
+}

@@ -1,0 +1,109 @@
+# NLP Module Requirements
+# Tiered dependency management for flexibility and portability
+
+# =============================================================================
+# TIER 1: Core Dependencies (Stdlib Only, Always Required)
+# =============================================================================
+# These are standard library modules - no external dependencies required
+# - json, logging, pathlib, dataclasses, datetime, enum, typing, abc
+
+# For development and testing
+pytest>=9.0.1
+pytest-cov>=7.0.0
+black>=25.11.0
+mypy>=1.19.0
+ruff>=0.14.8
+
+# =============================================================================
+# TIER 2: Enhanced Features (Now Required for New Features)
+# =============================================================================
+# Performance monitoring
+psutil>=5.9.0
+
+# Natural language processing for text generation/summarization
+nltk>=3.8.0
+
+# Progress bars for batch processing
+tqdm>=4.64.0
+
+# =============================================================================
+# TIER 3: Optional - Database Support
+# =============================================================================
+# Uncomment if you need persistent storage of NLP results
+#
+# PostgreSQL adapter
+# psycopg2-binary>=2.9.0
+# asyncpg>=0.27.0
+#
+# Redis for caching
+# redis>=5.0.0
+# hiredis>=2.2.0
+#
+# SQLAlchemy ORM (optional, for migrations)
+# sqlalchemy>=2.0.0
+# alembic>=1.12.0
+
+# =============================================================================
+# TIER 4: Optional - Enhanced NLP Capabilities
+# =============================================================================
+# Uncomment if you want advanced NLP features
+#
+# Sentiment analysis
+# vaderSentiment>=3.3.2
+# textblob>=0.17.0
+#
+# Text processing
+# spacy>=3.5.0
+#
+# Transformers and embeddings (large download ~500MB)
+# transformers>=4.30.0
+# torch>=2.0.0
+#
+# Semantic analysis
+# scikit-learn>=1.3.0
+# numpy>=1.24.0
+# scipy>=1.10.0
+#
+# Topic modeling
+# gensim>=4.3.0
+#
+# Language detection
+# langdetect>=1.0.9
+
+# =============================================================================
+# TIER 5: Optional - Utilities and Monitoring
+# =============================================================================
+# Uncomment for additional features
+#
+# Configuration management
+# pydantic>=2.0.0
+# pyyaml>=6.0
+#
+# Logging and monitoring
+# python-json-logger>=2.0.0
+# structlog>=23.0.0
+#
+# Performance profiling
+# line_profiler>=4.0.0
+# memory_profiler>=0.60.0
+#
+# CLI interfaces
+# click>=8.1.0
+# rich>=13.0.0
+
+# =============================================================================
+# TIER 6: Development and Documentation
+# =============================================================================
+# Uncomment for development workflows
+#
+# Documentation generation
+# sphinx>=6.0.0
+# sphinx-rtd-theme>=1.2.0
+#
+# Code quality
+# flake8>=6.0.0
+# pylint>=2.17.0
+# bandit>=1.7.0
+#
+# Pre-commit hooks
+# pre-commit>=3.0.0

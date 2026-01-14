@@ -1,0 +1,94 @@
+{
+  "mcpServers": {
+    "cloudflare-mcp": {
+      "command": "node",
+      "args": [
+        "/Users/alex/Projects/Dev/Projects/Modules/RefCopy/cloudflare-mcp/dist/index.js"
+      ],
+      "env": {
+        "NODE_ENV": "production"
+      },
+      "description": "Cloudflare DNS relay and heartbeat automation agent for MCP mesh networks",
+      "capabilities": [
+        "postgres-admin",
+        "redis-admin",
+        "keycloak-admin",
+        "ubuntu-server",
+        "docker-swarm",
+        "ssh-session",
+        "workflow-orchestration",
+        "tailscale-mesh"
+      ],
+      "tools": [
+        "mm.system.dashboard",
+        "mm.database.health",
+        "mm.infrastructure.topology",
+        "mm.health.comprehensive",
+        "mm.metrics.stream",
+        "contabo.instance.get",
+        "contabo.instance.list",
+        "contabo.instance.restart",
+        "contabo.instance.create",
+        "contabo.instance.delete",
+        "contabo.instance.health",
+        "docker.swarm.init",
+        "docker.swarm.join",
+        "docker.swarm.leave",
+        "docker.swarm.status",
+        "docker.swarm.nodes",
+        "docker.swarm.services",
+        "docker.swarm.deploy",
+        "docker.swarm.remove",
+        "docker.swarm.scale",
+        "docker.swarm.logs",
+        "docker.swarm.update",
+        "ssh.session.create",
+        "ssh.session.execute",
+        "ssh.session.close",
+        "ssh.session.list",
+        "ssh.session.health",
+        "ssh.session.tunnel",
+        "ssh.session.copy",
+        "workflow.create",
+        "workflow.execute",
+        "workflow.status",
+        "workflow.list",
+        "workflow.delete",
+        "workflow.schedule",
+        "workflow.logs",
+        "server.health.check",
+        "server.system.metrics",
+        "server.process.list",
+        "server.service.status",
+        "server.service.restart",
+        "server.logs.tail",
+        "server.backup.create",
+        "server.backup.restore",
+        "server.backup.list",
+        "server.maintenance.schedule",
+        "ubuntu.package.install",
+        "ubuntu.package.update",
+        "ubuntu.package.remove",
+        "ubuntu.service.manage",
+        "ubuntu.firewall.configure",
+        "ubuntu.user.manage",
+        "ubuntu.network.configure",
+        "ubuntu.system.monitor"
+      ],
+      "startup": {
+        "healthCheck": true,
+        "timeout": 30000,
+        "retries": 3
+      },
+      "security": {
+        "allowedOrigins": ["claude-code", "localhost"],
+        "requireAuth": false
+      }
+    }
+  },
+  "globalSettings": {
+    "autoStart": true,
+    "logLevel": "info",
+    "maxConcurrentServers": 10
+  }
+}
